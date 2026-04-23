@@ -1,0 +1,114 @@
+{
+  "tileWidth": 32,
+  "tileHeight": 32,
+  "columns": 8,
+  "rows": 4,
+  "frames": {
+    "0": "ground",
+    "1": "ground_variant",
+    "2": "ground_patch",
+    "3": "path",
+    "4": "path_corner",
+    "5": "water_1",
+    "6": "water_2",
+    "7": "ground_water_border",
+    "8": "deco_crystal",
+    "9": "deco_grass",
+    "10": "deco_bush",
+    "11": "rock_1",
+    "12": "rock_mossy",
+    "13": "tree_pillar_1",
+    "14": "tree_pillar_2",
+    "15": "prop_chest",
+    "16": "wall_tl",
+    "17": "wall_top",
+    "18": "wall_tr",
+    "19": "wall_left",
+    "20": "wall_mid",
+    "21": "wall_right",
+    "22": "wall_bl",
+    "23": "wall_br",
+    "24": "torch_wall",
+    "25": "crate",
+    "26": "barrel",
+    "27": "sign",
+    "28": "portal_1",
+    "29": "portal_2",
+    "30": "sparkle_1",
+    "31": "sparkle_2"
+  },
+  "tilesets": [
+    {
+      "id": "silktown",
+      "name": "Villa de la Seda",
+      "path": "assets/tilesets/silktown.png",
+      "tileWidth": 32,
+      "tileHeight": 32,
+      "columns": 8,
+      "rows": 4
+    },
+    {
+      "id": "desert",
+      "name": "Desierto del Dragón Dorado",
+      "path": "assets/tilesets/desert.png",
+      "tileWidth": 32,
+      "tileHeight": 32,
+      "columns": 8,
+      "rows": 4
+    },
+    {
+      "id": "catacombs",
+      "name": "Catacumbas",
+      "path": "assets/tilesets/catacombs.png",
+      "tileWidth": 32,
+      "tileHeight": 32,
+      "columns": 8,
+      "rows": 4
+    },
+    {
+      "id": "orc_valley",
+      "name": "Valle de los Orcos",
+      "path": "assets/tilesets/orc_valley.png",
+      "tileWidth": 32,
+      "tileHeight": 32,
+      "columns": 8,
+      "rows": 4
+    },
+    {
+      "id": "orc_dungeon",
+      "name": "Guarida Orca",
+      "path": "assets/tilesets/orc_dungeon.png",
+      "tileWidth": 32,
+      "tileHeight": 32,
+      "columns": 8,
+      "rows": 4
+    },
+    {
+      "id": "spider_zone",
+      "name": "Bosque Arácnido",
+      "path": "assets/tilesets/spider_zone.png",
+      "tileWidth": 32,
+      "tileHeight": 32,
+      "columns": 8,
+      "rows": 4
+    },
+    {
+      "id": "spider_dungeon",
+      "name": "Nido Arácnido",
+      "path": "assets/tilesets/spider_dungeon.png",
+      "tileWidth": 32,
+      "tileHeight": 32,
+      "columns": 8,
+      "rows": 4
+    },
+    {
+      "id": "zone_daily_arena",
+      "name": "Arena del Destino",
+      "path": "assets/tilesets/zone_daily_arena.png",
+      "tileWidth": 32,
+      "tileHeight": 32,
+      "columns": 8,
+      "rows": 4
+    }
+  ]
+}

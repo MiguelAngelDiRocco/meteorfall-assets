@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a0f0a"/>
+      <stop offset="100%" stop-color="#050305"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="35%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#c9a227" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#c9a227" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- Outer border -->
+  <rect x="18" y="18" width="1164" height="594" fill="none" stroke="#c9a227" stroke-width="1.5" opacity="0.5"/>
+  <!-- Inner border -->
+  <rect x="26" y="26" width="1148" height="578" fill="none" stroke="#c9a227" stroke-width="0.75" opacity="0.25"/>
+
+  <!-- Corner ornaments -->
+  <path d="M 18 18 L 60 18 M 18 18 L 18 60" stroke="#c9a227" stroke-width="3" opacity="0.8"/>
+  <path d="M 1182 18 L 1140 18 M 1182 18 L 1182 60" stroke="#c9a227" stroke-width="3" opacity="0.8"/>
+  <path d="M 18 612 L 60 612 M 18 612 L 18 570" stroke="#c9a227" stroke-width="3" opacity="0.8"/>
+  <path d="M 1182 612 L 1140 612 M 1182 612 L 1182 570" stroke="#c9a227" stroke-width="3" opacity="0.8"/>
+
+  <!-- Dragon (100×100 design scaled 3.8× centered at x≈230, y≈315) -->
+  <g transform="translate(42, 125) scale(3.8)">
+    <!-- Horns (swept back) -->
+    <path d="M 52 26 L 70 10 L 60 24 Z" fill="#c9a227"/>
+    <path d="M 62 24 L 84 6 L 72 22 Z" fill="#c9a227"/>
+    <!-- Head + snout -->
+    <path d="M 55 26 L 74 23 C 84 30,86 42,86 54 C 86 66,74 78,58 78 C 50 78,44 74,40 70 L 22 60 L 20 50 L 22 40 L 40 34 C 44 28,50 26,55 26 Z" fill="#c9a227"/>
+    <!-- Mouth line -->
+    <line x1="20" y1="50" x2="40" y2="50" stroke="#8b6914" stroke-width="2.5"/>
+    <!-- Eye -->
+    <ellipse cx="68" cy="54" rx="9" ry="10" fill="#1a0f0a"/>
+    <ellipse cx="68" cy="54" rx="4" ry="7" fill="#e8b84b"/>
+    <circle cx="66" cy="50" r="2" fill="#fff8e1" opacity="0.8"/>
+    <!-- Nostril -->
+    <ellipse cx="26" cy="48" rx="2.5" ry="1.5" fill="#8b6914"/>
+    <!-- Teeth -->
+    <path d="M 30 50 L 27 58 L 24 50 Z" fill="#e8d9a8" opacity="0.9"/>
+    <path d="M 38 50 L 35 58 L 32 50 Z" fill="#e8d9a8" opacity="0.9"/>
+  </g>
+
+  <!-- Vertical divider -->
+  <line x1="490" y1="80" x2="490" y2="550" stroke="#c9a227" stroke-width="0.75" opacity="0.3"/>
+
+  <!-- Title -->
+  <text x="845" y="230" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#e8d9a8" text-anchor="middle" font-style="italic" letter-spacing="2">Legends of the</text>
+  <text x="845" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="82" fill="#c9a227" text-anchor="middle" font-weight="bold" letter-spacing="1">Silk Chronicles</text>
+
+  <!-- Decorative line under title -->
+  <line x1="570" y1="358" x2="1120" y2="358" stroke="#c9a227" stroke-width="1" opacity="0.4"/>
+
+  <!-- Tagline -->
+  <text x="845" y="410" font-family="Georgia, 'Times New Roman', serif" font-size="28" fill="#e8d9a8" text-anchor="middle" font-style="italic" opacity="0.75" letter-spacing="3">A Tale of Silk, Steel and Sorcery</text>
+
+  <!-- Class icons row (simple dot separators) -->
+  <circle cx="775" cy="480" r="3" fill="#c9a227" opacity="0.5"/>
+  <circle cx="815" cy="480" r="3" fill="#c9a227" opacity="0.5"/>
+  <circle cx="845" cy="480" r="5" fill="#c9a227" opacity="0.7"/>
+  <circle cx="875" cy="480" r="3" fill="#c9a227" opacity="0.5"/>
+  <circle cx="915" cy="480" r="3" fill="#c9a227" opacity="0.5"/>
+
+  <!-- Genre tag -->
+  <text x="845" y="530" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#c9a227" text-anchor="middle" letter-spacing="6" opacity="0.6">MMORPG · FANTASY · MULTIPLAYER</text>
+</svg>

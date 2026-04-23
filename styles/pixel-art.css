@@ -1,0 +1,70 @@
+/* Pixel-art shared helpers (2D top-down style) */
+
+.px-icon {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Rarity slot — used for all item/skill icons */
+.slot {
+  --slot-size: 56px;
+  --rar: var(--rar-common);
+  --glow: var(--rar-common-glow);
+  width: var(--slot-size);
+  height: var(--slot-size);
+  position: relative;
+  background:
+    radial-gradient(120% 120% at 50% 10%, rgba(255,255,255,0.06), transparent 50%),
+    linear-gradient(180deg, #201811, #0c0805);
+  border: 2px solid var(--rar);
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 16px -2px var(--glow),
+    inset 0 0 12px rgba(0,0,0,0.7);
+  display: grid; place-items: center;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.slot[data-rar="common"]    { --rar: var(--rar-common);    --glow: var(--rar-common-glow); }
+.slot[data-rar="uncommon"]  { --rar: var(--rar-uncommon);  --glow: var(--rar-uncommon-glow); }
+.slot[data-rar="rare"]      { --rar: var(--rar-rare);      --glow: var(--rar-rare-glow); }
+.slot[data-rar="epic"]      { --rar: var(--rar-epic);      --glow: var(--rar-epic-glow); }
+.slot[data-rar="legendary"] { --rar: var(--rar-legendary); --glow: var(--rar-legendary-glow); }
+.slot[data-rar="mythic"]    { --rar: var(--rar-mythic);    --glow: var(--rar-mythic-glow); }
+
+.slot .stack-count {
+  position: absolute; right: 3px; bottom: 2px;
+  font-family: var(--ff-mono);
+  font-size: 10px; font-weight: 700;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000;
+}
+.slot .hotkey {
+  position: absolute; left: 3px; top: 2px;
+  font-family: var(--ff-mono);
+  font-size: 9px; font-weight: 700;
+  color: var(--gold-300);
+  text-shadow: 1px 1px 0 #000;
+}
+.slot .cooldown {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.6);
+  color: #fff; font-family: var(--ff-mono); font-weight: 700;
+  display: grid; place-items: center;
+  font-size: 14px;
+}
+
+/* Pixel shadow wrap around SVGs — creates crisp "sprite" look */
+.sprite-wrap {
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.sprite-wrap svg {
+  width: 100%; height: 100%;
+  image-rendering: pixelated;
+  filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.8));
+}

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Silk Chronicles — Asset Pack</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0a0608; --panel:#15100d; --panel2:#1d150f;
+  --edge:#3a2818; --edge-hi:#5a3818;
+  --gold:#ffd866; --gold-dim:#b8933a;
+  --ink:#1a0a08; --text:#e8dcc0; --text-dim:#a89878; --text-hi:#f8e8c0;
+  --red:#c93030; --green:#6ab048; --blue:#6a8dff; --purple:#b060ff;
+  --common:#9a9a9a; --uncommon:#6ab048; --rare:#6a8dff; --epic:#b060ff; --legend:#ffaa20;
+  --mono:"IBM Plex Mono",monospace;
+  --display:"Cinzel",serif;
+  --pixel:"VT323",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.5}
+img{image-rendering:pixelated;image-rendering:crisp-edges;-ms-interpolation-mode:nearest-neighbor}
+.paper{background:
+  radial-gradient(ellipse at top, rgba(255,216,102,0.04), transparent 60%),
+  var(--bg);
+  min-height:100vh;
+}
+
+/* Header */
+header{
+  border-bottom:1px solid var(--edge);
+  padding:28px 36px 20px;
+  background:
+    linear-gradient(180deg, rgba(255,216,102,0.06), transparent),
+    var(--panel);
+  position:relative;
+}
+header::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim) 20%,var(--gold) 50%,var(--gold-dim) 80%,transparent);
+}
+.eyebrow{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.3em;color:var(--gold-dim);
+  text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:10px;
+}
+.eyebrow::before,.eyebrow::after{content:"";flex:0 0 24px;height:1px;background:var(--gold-dim)}
+.eyebrow span{flex:0 0 auto}
+.eyebrow::after{flex:1}
+h1{
+  font-family:var(--display);font-weight:700;font-size:38px;margin:0 0 4px;
+  color:var(--text-hi);letter-spacing:0.02em;
+}
+h1 em{color:var(--gold);font-style:normal}
+.subtitle{color:var(--text-dim);font-size:13px;margin-bottom:14px;max-width:780px}
+.stats{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--edge);background:var(--ink);width:fit-content}
+.stat{padding:8px 16px;border-right:1px solid var(--edge)}
+.stat:last-child{border-right:none}
+.stat b{color:var(--gold);font-family:var(--pixel);font-size:20px;display:block;line-height:1}
+.stat span{font-size:10px;letter-spacing:0.2em;color:var(--text-dim);text-transform:uppercase}
+
+/* Nav */
+nav.tabs{
+  display:flex;gap:0;border-bottom:1px solid var(--edge);
+  padding:0 36px;background:var(--panel);
+  position:sticky;top:0;z-index:10;
+}
+nav.tabs button{
+  background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--text-dim);padding:12px 18px;
+  font-family:var(--mono);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  cursor:pointer;transition:color .15s, border-color .15s;
+}
+nav.tabs button:hover{color:var(--text)}
+nav.tabs button.active{color:var(--gold);border-bottom-color:var(--gold)}
+nav.tabs .count{
+  display:inline-block;margin-left:6px;padding:1px 6px;border-radius:2px;
+  background:rgba(255,216,102,0.12);color:var(--gold);font-size:10px;letter-spacing:0;
+}
+
+main{padding:32px 36px 80px;max-width:1400px;margin:0 auto}
+section{margin-bottom:56px}
+section.hidden{display:none}
+
+h2{
+  font-family:var(--display);font-weight:700;font-size:22px;
+  color:var(--text-hi);margin:0 0 4px;letter-spacing:0.02em;
+}
+h2 .kicker{color:var(--gold-dim);font-family:var(--mono);font-size:11px;letter-spacing:0.25em;margin-left:10px}
+.sec-desc{color:var(--text-dim);font-size:12px;margin:0 0 20px;max-width:780px}
+
+/* Card grid */
+.grid{display:grid;gap:16px}
+.grid.sprites{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.grid.mobs{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.grid.bosses{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.grid.metins{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.grid.tilesets{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.grid.items{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.grid.biomes{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+
+.card{
+  background:var(--panel);border:1px solid var(--edge);
+  padding:14px;display:flex;flex-direction:column;gap:10px;
+  position:relative;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--edge-hi),transparent);
+}
+.card-frame{
+  background:
+    repeating-linear-gradient(0deg, rgba(255,216,102,0.02) 0 2px, transparent 2px 4px),
+    var(--ink);
+  border:1px solid var(--edge);
+  padding:10px;display:flex;align-items:center;justify-content:center;
+  min-height:120px;
+}
+.card-frame.tall{min-height:180px}
+.card h3{
+  font-family:var(--display);font-weight:600;font-size:14px;
+  color:var(--text-hi);margin:0;letter-spacing:0.02em;
+}
+.card .meta{font-size:10px;color:var(--text-dim);letter-spacing:0.15em;text-transform:uppercase;font-family:var(--mono)}
+.card .path{font-size:10px;color:var(--gold-dim);font-family:var(--mono);word-break:break-all}
+.card .tag{
+  display:inline-block;padding:2px 7px;background:rgba(255,216,102,0.1);
+  color:var(--gold);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;
+  border:1px solid var(--gold-dim);
+}
+.card .tags{display:flex;gap:4px;flex-wrap:wrap}
+
+/* Sprite animation */
+.sprite-stage{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-top:4px;
+}
+.sprite-box{
+  background:
+    repeating-linear-gradient(45deg,rgba(255,216,102,0.02) 0 6px, transparent 6px 12px),
+    var(--ink);
+  border:1px solid var(--edge);
+  position:relative;aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.sprite-box .label{
+  position:absolute;top:4px;left:6px;font-size:9px;color:var(--gold-dim);
+  letter-spacing:0.2em;text-transform:uppercase;font-family:var(--mono);
+  background:rgba(10,6,8,0.7);padding:2px 5px;
+}
+.sprite-box .sheet{
+  width:100%;height:100%;
+  background-size:auto;background-repeat:no-repeat;
+  background-position:0 0;
+}
+.dir-controls{display:flex;gap:4px;margin-top:6px;justify-content:center}
+.dir-controls button{
+  background:var(--ink);border:1px solid var(--edge);color:var(--text-dim);
+  font-family:var(--mono);font-size:10px;padding:4px 10px;cursor:pointer;
+  letter-spacing:0.15em;text-transform:uppercase;
+}
+.dir-controls button.on{background:var(--edge);color:var(--gold);border-color:var(--gold-dim)}
+
+
+/* Footer */
+footer{
+  border-top:1px solid var(--edge);padding:20px 36px;margin-top:40px;
+  color:var(--text-dim);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  background:var(--panel);
+}
+footer a{color:var(--gold);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* Ornaments */
+.corner{position:absolute;width:14px;height:14px;pointer-events:none}
+.corner svg{width:100%;height:100%;color:var(--gold-dim)}
+.c-tl{top:-1px;left:-1px}
+.c-tr{top:-1px;right:-1px;transform:scaleX(-1)}
+.c-bl{bottom:-1px;left:-1px;transform:scaleY(-1)}
+.c-br{bottom:-1px;right:-1px;transform:scale(-1,-1)}
+</style>
+</head>
+<body class="paper">
+
+<header>
+  <div class="eyebrow"><span>LEGENDS OF THE SILK CHRONICLES</span></div>
+  <h1>Asset <em>Pack</em></h1>
+  <p class="subtitle">Sprites de personajes (razas), enemigos, jefes, piedras metin y efectos visuales — listos para Phaser 3.</p>
+  <div class="stats">
+    <div class="stat"><b>4</b><span>Clases</span></div>
+    <div class="stat"><b>6</b><span>Mobs</span></div>
+    <div class="stat"><b>4</b><span>Bosses</span></div>
+    <div class="stat"><b>6</b><span>Metines</span></div>
+    <div class="stat"><b>11</b><span>VFX</span></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="classes" class="active">Clases <span class="count">4</span></button>
+  <button data-tab="mobs">Enemigos <span class="count">6</span></button>
+  <button data-tab="bosses">Jefes <span class="count">4</span></button>
+  <button data-tab="metins">Metines <span class="count">6</span></button>
+  <button data-tab="vfx">VFX <span class="count">11</span></button>
+</nav>
+
+<main>
+
+<!-- ============ CLASSES ============ -->
+<section data-tab="classes">
+  <h2>Clases de Personaje <span class="kicker">— WALK 4×4 · ATK 3×4</span></h2>
+  <p class="sec-desc">Cuatro clases jugables con walk cycle en 4 direcciones y animación de ataque de 3 frames. Usa los botones para cambiar dirección.</p>
+  <div class="grid sprites" id="classes"></div>
+</section>
+
+<!-- ============ MOBS ============ -->
+<section data-tab="mobs" class="hidden">
+  <h2>Mobs / Enemigos <span class="kicker">— WALK 4×2 (mirror para derecha)</span></h2>
+  <p class="sec-desc">Enemigos con walk de 4 frames en 2 direcciones (down, left). Voltear <code style="color:var(--gold)">flipX</code> para derecha.</p>
+  <div class="grid mobs" id="mobs"></div>
+</section>
+
+<!-- ============ BOSSES ============ -->
+<section data-tab="bosses" class="hidden">
+  <h2>Jefes <span class="kicker">— 48×64 · IDLE BOB 4 FRAMES</span></h2>
+  <p class="sec-desc">Sprites más grandes (48×64 source → 96×128 output) con animación de respiración / flotación en bucle.</p>
+  <div class="grid bosses" id="bosses"></div>
+</section>
+
+<!-- ============ METINS ============ -->
+<section data-tab="metins" class="hidden">
+  <h2>Piedras Metin <span class="kicker">— PULSE LOOP 4 FRAMES</span></h2>
+  <p class="sec-desc">Seis variantes elementales con núcleo rúnico y halo pulsante. Agnósticas de bioma — se pueden colocar en cualquier zona.</p>
+  <div class="grid metins" id="metins"></div>
+</section>
+
+<!-- ============ VFX ============ -->
+<section data-tab="vfx" class="hidden">
+  <h2>Proyectiles & VFX <span class="kicker">— 16×16 PROYECTILES · 32×32 IMPACTOS</span></h2>
+  <p class="sec-desc">Seis proyectiles con rotación/spin (4 frames, loop) y cinco animaciones de impacto (5 frames, one-shot).</p>
+  <h3 style="font-family:var(--display);color:var(--text-hi);margin:0 0 10px">Proyectiles</h3>
+  <div class="grid metins" id="projectiles"></div>
+  <h3 style="font-family:var(--display);color:var(--text-hi);margin:26px 0 10px">Impactos (one-shot)</h3>
+  <div class="grid metins" id="hits"></div>
+</section>
+
+
+</main>
+
+<footer>
+  <div>Silk Chronicles — Asset Pack v1.0 · Generated 2× scale · All sprites pixel-art</div>
+  <div><a href="assets/README.md">README</a> · <a href="assets/manifest.json">manifest.json</a> · <a href="claude-code.md">claude-code.md</a></div>
+</footer>
+
+<script>
+// ============== DATA ==============
+const CLASSES = [
+  { id:'warrior', name:'Guerrero',  desc:'Tanque · espada + escudo' },
+  { id:'mage',    name:'Mago',      desc:'DPS mágico · báculo arcano' },
+  { id:'archer',  name:'Arquero',   desc:'DPS distancia · arco élfico' },
+  { id:'cleric',  name:'Clérigo',   desc:'Sanador · maza sagrada' },
+];
+const MOBS = [
+  { id:'wolf_skeleton',    name:'Lobo Esqueleto',   zone:'Villa / Catacumbas', lvl:'5-25' },
+  { id:'spider',           name:'Araña',            zone:'Zona Arácnida',       lvl:'55-75' },
+  { id:'orc_grunt',        name:'Orco Grunt',       zone:'Valle de los Orcos',  lvl:'40-60' },
+  { id:'desert_scorpion',  name:'Escorpión',        zone:'Desierto Dorado',     lvl:'30-50' },
+  { id:'skeleton_warrior', name:'Guerrero Óseo',    zone:'Catacumbas',          lvl:'15-35' },
+  { id:'bandit',           name:'Bandido',          zone:'Villa de la Seda',    lvl:'1-20' },
+];
+const BOSSES = [
+  { id:'golden_dragon',  name:'Dragón Dorado',     zone:'Desierto del Dragón',  rarity:'legendary' },
+  { id:'queen_spider',   name:'Reina Arácnida',    zone:'Cueva de la Reina',    rarity:'legendary' },
+  { id:'orc_warlord',    name:'Señor de la Guerra',zone:'Mazmorra Orca',        rarity:'epic' },
+  { id:'silk_priestess', name:'Sacerdotisa Oscura',zone:'Eventos corruptos',    rarity:'legendary' },
+];
+const METINS = [
+  { id:'fire',      name:'Metin del Fuego',   col:'#ff6020' },
+  { id:'ice',       name:'Metin del Hielo',   col:'#60c8ff' },
+  { id:'death',     name:'Metin de la Muerte',col:'#c040ff' },
+  { id:'lightning', name:'Metin del Rayo',    col:'#ffd040' },
+  { id:'earth',     name:'Metin de la Tierra',col:'#60c060' },
+  { id:'silk',      name:'Metin de la Seda',  col:'#ff80c0' },
+];
+
+// Helpers
+function $(q){ return document.querySelector(q); }
+function el(tag, cls, html){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html!=null) e.innerHTML = html;
+  return e;
+}
+// ============== SPRITE SHEET PLAYER ==============
+// Frame w=64,h=80. Plays frames of a row.
+class SheetPlayer {
+  constructor(elBox, src, frameW, frameH, frames, fps){
+    this.box = elBox;
+    this.fw = frameW; this.fh = frameH;
+    this.frames = frames;
+    this.fps = fps || 8;
+    this.i = 0;
+    const img = new Image();
+    img.src = src;
+    img.onload = ()=>{
+      this.img = img;
+      this.cols = img.naturalWidth / frameW;
+      this.box.style.backgroundImage = `url(${src})`;
+      this.box.style.width = frameW+'px';
+      this.box.style.height = frameH+'px';
+      this.tick();
+    };
+    this._timer = null;
+  }
+  setFrames(frames){
+    this.frames = frames;
+    this.i = 0;
+    this.tick();
+  }
+  tick(){
+    if (!this.img) return;
+    const f = this.frames[this.i % this.frames.length];
+    const col = f % this.cols;
+    const row = Math.floor(f / this.cols);
+    this.box.style.backgroundPosition = `-${col*this.fw}px -${row*this.fh}px`;
+    this.i++;
+    clearTimeout(this._timer);
+    this._timer = setTimeout(()=>this.tick(), 1000/this.fps);
+  }
+}
+
+// ============== RENDER: CLASSES ==============
+(function renderClasses(){
+  const root = $('#classes');
+  CLASSES.forEach(cls=>{
+    const card = el('div','card');
+    card.innerHTML = `
+      <h3>${cls.name}</h3>
+      <div class="meta">${cls.desc}</div>
+      <div class="sprite-stage">
+        <div class="sprite-box"><span class="label">WALK</span><div class="sheet" data-walk></div></div>
+        <div class="sprite-box"><span class="label">ATK</span><div class="sheet" data-atk></div></div>
+      </div>
+      <div class="dir-controls">
+        <button data-d="0" class="on">↓ Down</button>
+        <button data-d="1">← Left</button>
+        <button data-d="2">→ Right</button>
+        <button data-d="3">↑ Up</button>
+      </div>
+      <div class="tags">
+        <span class="tag">64×80</span>
+        <span class="tag">walk 4×4</span>
+        <span class="tag">atk 3×4</span>
+      </div>
+      <div class="path">sprites/${cls.id}_walk.png · ${cls.id}_atk.png</div>
+    `;
+    root.appendChild(card);
+    const walkBox = card.querySelector('[data-walk]');
+    const atkBox  = card.querySelector('[data-atk]');
+    const walkP = new SheetPlayer(walkBox, `sprites/${cls.id}_walk.png`, 64, 80, [0,1,2,3], 8);
+    const atkP  = new SheetPlayer(atkBox,  `sprites/${cls.id}_atk.png`,  64, 80, [0,1,2], 4);
+
+    card.querySelectorAll('.dir-controls button').forEach(btn=>{
+      btn.onclick = ()=>{
+        card.querySelectorAll('.dir-controls button').forEach(b=>b.classList.remove('on'));
+        btn.classList.add('on');
+        const d = +btn.dataset.d;
+        walkP.setFrames([d*4, d*4+1, d*4+2, d*4+3]);
+        atkP.setFrames([d*3, d*3+1, d*3+2]);
+      };
+    });
+  });
+})();
+
+// ============== RENDER: MOBS ==============
+(function renderMobs(){
+  const root = $('#mobs');
+  MOBS.forEach(m=>{
+    const card = el('div','card');
+    card.innerHTML = `
+      <h3>${m.name}</h3>
+      <div class="meta">${m.zone} · Nv ${m.lvl}</div>
+      <div class="sprite-stage" style="grid-template-columns:1fr 1fr">
+        <div class="sprite-box"><span class="label">DOWN</span><div class="sheet" data-down></div></div>
+        <div class="sprite-box"><span class="label">LEFT</span><div class="sheet" data-left></div></div>
+      </div>
+      <div class="tags">
+        <span class="tag">64×80</span>
+        <span class="tag">walk 4×2</span>
+      </div>
+      <div class="path">mobs/${m.id}_walk.png</div>
+    `;
+    root.appendChild(card);
+    new SheetPlayer(card.querySelector('[data-down]'), `mobs/${m.id}_walk.png`, 64, 80, [0,1,2,3], 7);
+    new SheetPlayer(card.querySelector('[data-left]'), `mobs/${m.id}_walk.png`, 64, 80, [4,5,6,7], 7);
+  });
+})();
+
+// ============== RENDER: BOSSES ==============
+(function renderBosses(){
+  const root = $('#bosses');
+  BOSSES.forEach(b=>{
+    const card = el('div','card');
+    card.innerHTML = `
+      <h3>${b.name}</h3>
+      <div class="meta">${b.zone}</div>
+      <div class="card-frame tall">
+        <div class="sheet" data-idle style="width:96px;height:128px"></div>
+      </div>
+      <div class="tags">
+        <span class="tag" style="color:var(--${b.rarity==='legendary'?'legend':'epic'});border-color:var(--${b.rarity==='legendary'?'legend':'epic'})">${b.rarity}</span>
+        <span class="tag">96×128</span>
+        <span class="tag">idle 4f</span>
+      </div>
+      <div class="path">bosses/${b.id}.png</div>
+    `;
+    root.appendChild(card);
+    new SheetPlayer(card.querySelector('[data-idle]'), `bosses/${b.id}.png`, 96, 128, [0,1,2,3], 4);
+  });
+})();
+
+// ============== RENDER: METINS ==============
+(function renderMetins(){
+  const root = $('#metins');
+  METINS.forEach(m=>{
+    const card = el('div','card');
+    card.innerHTML = `
+      <h3>${m.name}</h3>
+      <div class="card-frame">
+        <div class="sheet" data-pulse style="width:64px;height:80px"></div>
+      </div>
+      <div class="tags"><span class="tag" style="color:${m.col};border-color:${m.col}">${m.id}</span><span class="tag">pulse 4f</span></div>
+      <div class="path">metins/metin_${m.id}.png</div>
+    `;
+    root.appendChild(card);
+    new SheetPlayer(card.querySelector('[data-pulse]'), `metins/metin_${m.id}.png`, 64, 80, [0,1,2,3], 6);
+  });
+})();
+
+// ============== RENDER: VFX ==============
+const PROJS = [
+  { id:'arrow',          name:'Flecha',           desc:'Arma del arquero' },
+  { id:'fireball',       name:'Bola de Fuego',    desc:'Hechizo del mago' },
+  { id:'ice_shard',      name:'Astilla de Hielo', desc:'CC del mago' },
+  { id:'lightning_bolt', name:'Rayo',             desc:'DoT eléctrico' },
+  { id:'holy_orb',       name:'Orbe Sagrado',     desc:'Sanación clérigo' },
+  { id:'poison_cloud',   name:'Veneno',           desc:'Ataque de araña' },
+];
+(function renderProjectiles(){
+  const root = $('#projectiles');
+  PROJS.forEach(p=>{
+    const card = el('div','card');
+    card.innerHTML = `
+      <h3>${p.name}</h3>
+      <div class="meta">${p.desc}</div>
+      <div class="card-frame"><div class="sheet" data-anim style="width:32px;height:32px"></div></div>
+      <div class="tags"><span class="tag">32×32</span><span class="tag">4f loop</span></div>
+      <div class="path">vfx/${p.id}.png</div>
+    `;
+    root.appendChild(card);
+    new SheetPlayer(card.querySelector('[data-anim]'), `vfx/${p.id}.png`, 32, 32, [0,1,2,3], 10);
+  });
+})();
+
+const HITS = [
+  { id:'slash',      name:'Slash',      desc:'Ataque melee' },
+  { id:'explosion',  name:'Explosión',  desc:'Impacto de fuego' },
+  { id:'heal_burst', name:'Sanación',   desc:'Efecto de cura' },
+  { id:'crit',       name:'Crítico',    desc:'Golpe crítico' },
+  { id:'level_up',   name:'Subida de Nv',desc:'Flare dorado' },
+];
+(function renderHits(){
+  const root = $('#hits');
+  HITS.forEach(h=>{
+    const card = el('div','card');
+    card.innerHTML = `
+      <h3>${h.name}</h3>
+      <div class="meta">${h.desc}</div>
+      <div class="card-frame"><div class="sheet" data-anim style="width:64px;height:64px"></div></div>
+      <div class="tags"><span class="tag">64×64</span><span class="tag">5f one-shot</span></div>
+      <div class="path">vfx/hit_${h.id}.png</div>
+    `;
+    root.appendChild(card);
+    new SheetPlayer(card.querySelector('[data-anim]'), `vfx/hit_${h.id}.png`, 64, 64, [0,1,2,3,4], 10);
+  });
+})();
+
+// ============== TABS ==============
+const tabBtns = document.querySelectorAll('#tabs button');
+const sections = document.querySelectorAll('main section');
+tabBtns.forEach(b=>{
+  b.onclick = ()=>{
+    tabBtns.forEach(bb=>bb.classList.remove('active'));
+    b.classList.add('active');
+    const t = b.dataset.tab;
+    sections.forEach(s => s.classList.toggle('hidden', s.dataset.tab !== t));
+    localStorage.setItem('silkAssetTab', t);
+    window.scrollTo(0,0);
+  };
+});
+const savedTab = localStorage.getItem('silkAssetTab');
+const validTabs = ['classes','mobs','bosses','metins','vfx'];
+const startTab = savedTab && validTabs.includes(savedTab) ? savedTab : 'classes';
+const startBtn = document.querySelector(`#tabs button[data-tab="${startTab}"]`);
+if (startBtn) startBtn.click();
+</script>
+</body>
+</html>

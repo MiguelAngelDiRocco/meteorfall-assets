@@ -1,0 +1,72 @@
+{
+  "spec": "All frames are 96×96 (48 source × 2 scale). Use corner=16px (source 8×2), edges tile.",
+  "frames": {
+    "window": {
+      "path": "assets/ui/frame_window.png",
+      "corner": 16,
+      "size": 96,
+      "use": "main panels, dialogs"
+    },
+    "button": {
+      "path": "assets/ui/frame_button.png",
+      "corner": 10,
+      "size": 96,
+      "use": "clickable buttons (idle)"
+    },
+    "button_pressed": {
+      "path": "assets/ui/frame_button_pressed.png",
+      "corner": 10,
+      "size": 96,
+      "use": "button (pressed state)"
+    },
+    "slot": {
+      "path": "assets/ui/frame_slot.png",
+      "corner": 8,
+      "size": 96,
+      "use": "inventory slots, hotbar cells"
+    },
+    "slot_selected": {
+      "path": "assets/ui/frame_slot_selected.png",
+      "corner": 8,
+      "size": 96,
+      "use": "slot highlighted state"
+    },
+    "tooltip": {
+      "path": "assets/ui/frame_tooltip.png",
+      "corner": 12,
+      "size": 96,
+      "use": "parchment tooltip / item detail"
+    }
+  },
+  "bars": {
+    "hp": {
+      "path": "assets/ui/bar_hp.png",
+      "size": [
+        96,
+        32
+      ],
+      "tile": "horizontal middle"
+    },
+    "mp": {
+      "path": "assets/ui/bar_mp.png",
+      "size": [
+        96,
+        32
+      ]
+    },
+    "xp": {
+      "path": "assets/ui/bar_xp.png",
+      "size": [
+        96,
+        32
+      ]
+    },
+    "stamina": {
+      "path": "assets/ui/bar_stamina.png",
+      "size": [
+        96,
+        32
+      ]
+    }
+  }
+}

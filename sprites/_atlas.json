@@ -1,0 +1,165 @@
+{
+  "spec": {
+    "scale": 2,
+    "srcFrame": {
+      "w": 32,
+      "h": 40
+    },
+    "frame": {
+      "w": 64,
+      "h": 80
+    },
+    "renderScaleInGame": 1.2
+  },
+  "walk": {
+    "cols": 4,
+    "rows": 4,
+    "rows_meaning": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "cols_meaning": [
+      "idle",
+      "step_L",
+      "step_both",
+      "step_R"
+    ]
+  },
+  "atk": {
+    "cols": 3,
+    "rows": 4,
+    "rows_meaning": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "cols_meaning": [
+      "wind_up",
+      "swing",
+      "follow_through"
+    ]
+  },
+  "animations": {
+    "walk-down": {
+      "sheet": "walk",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "walk-left": {
+      "sheet": "walk",
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "walk-right": {
+      "sheet": "walk",
+      "frames": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "walk-up": {
+      "sheet": "walk",
+      "frames": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    "idle-down": {
+      "sheet": "walk",
+      "frames": [
+        0
+      ],
+      "frameRate": 1
+    },
+    "idle-left": {
+      "sheet": "walk",
+      "frames": [
+        4
+      ],
+      "frameRate": 1
+    },
+    "idle-right": {
+      "sheet": "walk",
+      "frames": [
+        8
+      ],
+      "frameRate": 1
+    },
+    "idle-up": {
+      "sheet": "walk",
+      "frames": [
+        12
+      ],
+      "frameRate": 1
+    },
+    "atk-down": {
+      "sheet": "atk",
+      "frames": [
+        0,
+        1,
+        2
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    "atk-left": {
+      "sheet": "atk",
+      "frames": [
+        3,
+        4,
+        5
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    "atk-right": {
+      "sheet": "atk",
+      "frames": [
+        6,
+        7,
+        8
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    "atk-up": {
+      "sheet": "atk",
+      "frames": [
+        9,
+        10,
+        11
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    }
+  },
+  "classes": [
+    "warrior",
+    "mage",
+    "archer",
+    "cleric"
+  ]
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background -->
+  <rect width="100" height="100" rx="16" fill="#1a0f0a"/>
+
+  <!-- Horns (swept back toward tail, dragon-style) -->
+  <path d="M 52 26 L 70 10 L 60 24 Z" fill="#c9a227"/>
+  <path d="M 62 24 L 84 6 L 72 22 Z" fill="#c9a227"/>
+
+  <!-- Head + snout: angular skull ridge, thick snout -->
+  <path d="
+    M 55 26
+    L 74 23
+    C 84 30,86 42,86 54
+    C 86 66,74 78,58 78
+    C 50 78,44 74,40 70
+    L 22 60
+    L 20 50
+    L 22 40
+    L 40 34
+    C 44 28,50 26,55 26
+    Z
+  " fill="#c9a227"/>
+
+  <!-- Mouth line -->
+  <line x1="20" y1="50" x2="40" y2="50" stroke="#8b6914" stroke-width="2.5"/>
+
+  <!-- Eye socket -->
+  <ellipse cx="68" cy="54" rx="9" ry="10" fill="#1a0f0a"/>
+  <!-- Eye iris -->
+  <ellipse cx="68" cy="54" rx="4" ry="7" fill="#e8b84b"/>
+  <!-- Eye highlight -->
+  <circle cx="66" cy="50" r="2" fill="#fff8e1" opacity="0.8"/>
+
+  <!-- Nostril -->
+  <ellipse cx="26" cy="48" rx="2.5" ry="1.5" fill="#8b6914"/>
+
+  <!-- Lower teeth -->
+  <path d="M 30 50 L 27 58 L 24 50 Z" fill="#e8d9a8" opacity="0.9"/>
+  <path d="M 38 50 L 35 58 L 32 50 Z" fill="#e8d9a8" opacity="0.9"/>
+</svg>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Silk Chronicles — Asset Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;700&family=Press+Start+2P&family=VT323&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles/tokens.css"/>
+<link rel="stylesheet" href="styles/pixel-art.css"/>
+<style>
+  body { margin: 0; background: var(--ink-950); color: var(--parch-200); }
+  [data-font="alt"] {
+    --ff-display: "Noto Serif SC", "Cinzel", serif;
+    --ff-body: "Noto Serif SC", system-ui, sans-serif;
+  }
+  [data-font="pixel"] {
+    --ff-display: "VT323", "Press Start 2P", monospace;
+    --ff-body: "VT323", "IBM Plex Mono", monospace;
+  }
+
+  /* Tab nav */
+  .tabbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; gap: 2px;
+    padding: 12px 18px 0;
+    background: linear-gradient(180deg, var(--ink-950) 70%, transparent);
+    overflow-x: auto;
+  }
+  .tabbar button {
+    font-family: var(--ff-mono);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 10px 16px;
+    background: rgba(0,0,0,0.4);
+    color: var(--parch-300);
+    border: 1px solid var(--ink-600);
+    border-bottom: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tabbar button[aria-selected="true"] {
+    color: var(--ink-900);
+    background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+    border-color: var(--gold-300);
+  }
+  .tabbar .spacer { flex: 1; }
+  .tab-title {
+    padding: 18px 24px 0;
+    font-family: var(--ff-display);
+    font-size: 22px; letter-spacing: 0.12em;
+    color: var(--gold-300);
+  }
+  .tab-subtitle {
+    padding: 0 24px 6px;
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--parch-300);
+    letter-spacing: 0.1em;
+  }
+
+  /* Tweaks panel */
+  .tweaks {
+    position: fixed; right: 16px; bottom: 16px; z-index: 100;
+    width: 280px;
+    display: none;
+  }
+  .tweaks.open { display: block; }
+  .tweaks-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; }
+  .tweaks label { font-family: var(--ff-mono); font-size: 10px; color: var(--parch-300); letter-spacing: 0.1em; }
+  .tweaks select, .tweaks input {
+    font-family: var(--ff-mono); font-size: 11px;
+    background: #0a0604; color: var(--parch-100);
+    border: 1px solid var(--gold-700);
+    padding: 4px 8px; min-width: 130px;
+  }
+  .swatches { display: flex; gap: 4px; }
+  .swatch { width: 22px; height: 22px; border-radius: 3px; border: 1px solid var(--ink-600); cursor: pointer; }
+  .swatch[data-active="true"] { border: 2px solid var(--gold-300); box-shadow: 0 0 8px rgba(201,154,55,0.5); }
+
+  /* Full-bleed game viewport */
+  .viewport-frame {
+    margin: 20px; aspect-ratio: 16/10;
+    border: 2px solid var(--ink-700);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+  // Tweak defaults — persisted via editmode
+  window.__TWEAKS = /*EDITMODE-BEGIN*/{
+    "biome": "forest",
+    "density": "compact",
+    "font": "default",
+    "cls": "archer",
+    "featureRarity": "mythic",
+    "hudLayout": "default"
+  }/*EDITMODE-END*/;
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="src/sprites.jsx"></script>
+<script type="text/babel" src="src/atoms.jsx"></script>
+<script type="text/babel" src="src/hud.jsx"></script>
+<script type="text/babel" src="src/scenes-a.jsx"></script>
+<script type="text/babel" src="src/scenes-b.jsx"></script>
+<script type="text/babel" src="src/scenes-v2.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const TABS = [
+  { id: "overview",  label: "INICIO",        title: "Silk Chronicles · Asset Kit", sub: "Sistema de diseño basado en el juego real — ahora alineado con tus capturas" },
+  { id: "login",     label: "LOGIN",         title: "Login v2 (según juego real)", sub: "Fondo negro + líneas de colores, tabs iniciar/crear, acceso rápido" },
+  { id: "charsel",   label: "SELECCIÓN",     title: "Selección de personaje v2", sub: "Cards con top-border de color por clase, stats STR/DEX/INT" },
+  { id: "loading",   label: "LOADING",       title: "Pantalla de carga", sub: "Halos concéntricos + sprite + barra de progreso" },
+  { id: "hud",       label: "JUEGO · HUD",   title: "Mockup del juego en pantalla", sub: "Vista top-down con HUD completo — cambia bioma (Desierto, Catacumbas, Valle, Cueva, Seda) en Tweaks" },
+  { id: "pause",     label: "PAUSA",         title: "Menú de pausa", sub: "Botones con acentos de color por opción (como tu ref)" },
+  { id: "options",   label: "OPCIONES",      title: "Panel de opciones", sub: "Sliders audio, brillo, idioma y keybindings con keycaps" },
+  { id: "skills",    label: "HABILIDADES",   title: "Panel de habilidades", sub: "Lista vertical con ★ MAESTRÍA ★ — cambia clase en Tweaks" },
+  { id: "inventory", label: "INVENTARIO",    title: "Inventario & Equipamiento", sub: "Panel de equipo + mochila + stats" },
+  { id: "shop",      label: "TIENDA",        title: "Bazar del Mercader", sub: "Catálogo con tiers de rareza" },
+  { id: "icons",     label: "ICONOS",        title: "Catálogo de iconos", sub: "Armas, armadura, consumibles, habilidades y 6 tiers de rareza" },
+  { id: "classes",   label: "CLASES",        title: "Clases jugables", sub: "Guerrero · Mago · Arquero · Clérigo" },
+  { id: "guilds",    label: "GREMIOS",       title: "Emblemas de gremios", sub: "6 facciones originales" },
+  { id: "frames",    label: "MARCOS",        title: "Marcos & ornamentación", sub: "3 variantes de ventanas" },
+  { id: "tooltip",   label: "TOOLTIP",       title: "Tooltips de items", sub: "Micro-componente para hover" },
+];
+
+function App() {
+  const initial = (() => {
+    try { return localStorage.getItem("silk-tab") || "overview"; } catch { return "overview"; }
+  })();
+  const [tab, setTab] = useState(initial);
+  const [tweaks, setTweaks] = useState({...window.__TWEAKS});
+  const [tweaksOpen, setTweaksOpen] = useState(false);
+  const [editMode, setEditMode] = useState(false);
+
+  useEffect(() => {
+    try { localStorage.setItem("silk-tab", tab); } catch {}
+  }, [tab]);
+
+  // ---- edit-mode protocol ----
+  useEffect(() => {
+    function onMsg(e) {
+      if (!e.data || typeof e.data !== "object") return;
+      if (e.data.type === "__activate_edit_mode") { setEditMode(true); setTweaksOpen(true); }
+      if (e.data.type === "__deactivate_edit_mode") { setEditMode(false); setTweaksOpen(false); }
+    }
+    window.addEventListener("message", onMsg);
+    window.parent.postMessage({type: "__edit_mode_available"}, "*");
+    return () => window.removeEventListener("message", onMsg);
+  }, []);
+
+  function updateTweak(k, v) {
+    setTweaks(prev => {
+      const next = {...prev, [k]: v};
+      window.parent.postMessage({type: "__edit_mode_set_keys", edits: {[k]: v}}, "*");
+      return next;
+    });
+  }
+
+  const current = TABS.find(t => t.id === tab);
+
+  return (
+    <div data-font={tweaks.font === "default" ? "" : tweaks.font}>
+      <div className="tabbar" role="tablist">
+        {TABS.map(t => (
+          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
+            {t.label}
+          </button>
+        ))}
+        <div className="spacer"/>
+        <button onClick={() => setTweaksOpen(v => !v)} style={{
+          background: tweaksOpen ? "var(--gold-500)" : "rgba(0,0,0,0.4)",
+          color: tweaksOpen ? "var(--ink-900)" : "var(--gold-300)",
+        }}>⚙ TWEAKS</button>
+      </div>
+
+      <div className="tab-title">{current.title}</div>
+      <div className="tab-subtitle">{current.sub}</div>
+
+      <div style={{minHeight: "calc(100vh - 120px)"}}>
+        {tab === "overview" && <Overview tweaks={tweaks} setTab={setTab}/>}
+        {tab === "login" && (
+          <div className="viewport-frame" style={{ minHeight: "85vh" }}>
+            <LoginScreenV2/>
+          </div>
+        )}
+        {tab === "charsel" && (
+          <div className="viewport-frame" style={{ minHeight: "85vh" }}>
+            <CharacterSelectV2/>
+          </div>
+        )}
+        {tab === "loading" && (
+          <div className="viewport-frame" style={{ minHeight: "80vh" }}>
+            <LoadingScreen/>
+          </div>
+        )}
+        {tab === "hud" && (
+          <div className="viewport-frame" style={{ height: "80vh", background: "#000" }}>
+            <GameHUD biome={tweaks.biome} density={tweaks.density} cls={tweaks.cls}/>
+          </div>
+        )}
+        {tab === "pause" && (
+          <div className="viewport-frame" style={{ minHeight: "80vh" }}>
+            <PauseMenu/>
+          </div>
+        )}
+        {tab === "options" && (
+          <div className="viewport-frame" style={{ minHeight: "80vh" }}>
+            <OptionsPanel/>
+          </div>
+        )}
+        {tab === "skills" && (
+          <div className="viewport-frame" style={{ minHeight: "80vh" }}>
+            <SkillsPanel cls={tweaks.cls}/>
+          </div>
+        )}
+        {tab === "inventory" && <InventoryScreen cls={tweaks.cls}/>}
+        {tab === "shop" && <ShopScreen/>}
+        {tab === "icons" && <IconCatalog/>}
+        {tab === "classes" && <ClassGallery/>}
+        {tab === "guilds" && <GuildScreen/>}
+        {tab === "frames" && <FramesShowcase/>}
+        {tab === "tooltip" && <TooltipDemo/>}
+      </div>
+
+      <div className={"tweaks ornate-frame " + (tweaksOpen ? "open" : "")} style={{ padding: 16 }}>
+        <div className="display small-caps" style={{ color: "var(--gold-300)", fontSize: 14, marginBottom: 10, textAlign: "center", letterSpacing: "0.18em" }}>
+          TWEAKS
+        </div>
+        <div className="tweaks-row">
+          <label>BIOMA / TEMA</label>
+          <select value={tweaks.biome} onChange={e => updateTweak("biome", e.target.value)}>
+            <optgroup label="─── Del juego real ───">
+              <option value="forest">Villa de la Seda (verde)</option>
+              <option value="desert">Desierto del Dragón Dorado</option>
+              <option value="catacombs">Catacumbas Oscuras (púrpura)</option>
+              <option value="orcvalley">Valle de los Orcos</option>
+              <option value="cave">Mazmorra de Orcos (cueva)</option>
+              <option value="spider">Zona Arácnida (verde neón)</option>
+            </optgroup>
+            <optgroup label="─── Propuestos ───">
+              <option value="dungeon">Mazmorra (púrpura oscuro)</option>
+              <option value="snow">Nieve (azul)</option>
+              <option value="abyss">Abismo (jade oscuro)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div className="tweaks-row">
+          <label>DENSIDAD UI</label>
+          <select value={tweaks.density} onChange={e => updateTweak("density", e.target.value)}>
+            <option value="compact">Compacta</option>
+            <option value="normal">Normal</option>
+            <option value="roomy">Amplia</option>
+          </select>
+        </div>
+        <div className="tweaks-row">
+          <label>TIPOGRAFÍA</label>
+          <select value={tweaks.font} onChange={e => updateTweak("font", e.target.value)}>
+            <option value="default">Cinzel (épica)</option>
+            <option value="alt">Noto Serif SC (oriental)</option>
+            <option value="pixel">VT323 (pixel/retro)</option>
+          </select>
+        </div>
+        <div className="tweaks-row">
+          <label>CLASE ACTIVA</label>
+          <select value={tweaks.cls} onChange={e => updateTweak("cls", e.target.value)}>
+            <option value="warrior">Guerrero</option>
+            <option value="mage">Mago</option>
+            <option value="archer">Arquero</option>
+            <option value="cleric">Clérigo</option>
+          </select>
+        </div>
+        <div className="tweaks-row" style={{ flexDirection: "column", alignItems: "flex-start", gap: 6 }}>
+          <label>RAREZA DESTACADA</label>
+          <div className="swatches">
+            {["common","uncommon","rare","epic","legendary","mythic"].map(r => (
+              <div key={r} className="swatch" data-active={tweaks.featureRarity === r}
+                onClick={() => updateTweak("featureRarity", r)}
+                style={{ background: `var(--rar-${r})` }}/>
+            ))}
+          </div>
+        </div>
+        <div style={{ marginTop: 10, fontFamily: "var(--ff-mono)", fontSize: 9, color: "var(--ink-300)", textAlign: "center", letterSpacing: "0.12em" }}>
+          Los cambios se guardan al vuelo.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Overview({ tweaks, setTab }) {
+  const cards = [
+    { id: "login",     t: "Login", d: "Pantalla de bienvenida + selección de personaje" },
+    { id: "hud",       t: "HUD del juego", d: "Mockup con orbes, minimapa, hotbar" },
+    { id: "inventory", t: "Inventario", d: "Equipamiento + mochila + stats" },
+    { id: "shop",      t: "Tienda", d: "Bazar con catálogo y detalle" },
+    { id: "icons",     t: "Iconos", d: "Items, consumibles, habilidades, rarezas" },
+    { id: "classes",   t: "Clases", d: "4 arquetipos con stats y skills" },
+    { id: "guilds",    t: "Gremios", d: "6 emblemas originales" },
+    { id: "frames",    t: "Marcos", d: "Ornamentación reutilizable" },
+    { id: "tooltip",   t: "Tooltips", d: "Micro-componentes de hover" },
+  ];
+  return (
+    <div style={{ padding: 32, maxWidth: 1200, margin: "0 auto" }}>
+      <Panel title="LEYENDA DEL KIT" pad={20}>
+        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 24 }}>
+          <div>
+            <div style={{ fontFamily: "var(--ff-display)", fontSize: 18, color: "var(--gold-300)", marginBottom: 10 }}>
+              Silk Chronicles Asset Kit
+            </div>
+            <div style={{ fontFamily: "var(--ff-body)", fontSize: 13, color: "var(--parch-200)", lineHeight: 1.6 }}>
+              Sistema de diseño original para tu MMORPG browser-based, inspirado en la tradición visual top-down 2D
+              con estética wuxia/xianxia. Todos los sprites son pixel-art dibujados con SVG crisp-edge (16×16)
+              para máxima escalabilidad. El sistema soporta 5 biomas/temas, 4 clases, 6 tiers de rareza y tres
+              variantes tipográficas. Abre <b style={{color:"var(--gold-300)"}}>⚙ Tweaks</b> para personalizar al vuelo.
+            </div>
+            <div style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: 10 }}>
+              {["forest","dungeon","desert","snow","abyss"].map(b => (
+                <div key={b} data-biome={b} style={{
+                  width: 80, height: 50, borderRadius: 3,
+                  background: "var(--biome-bg)",
+                  border: "1px solid var(--gold-700)",
+                  display: "grid", placeItems: "center",
+                  fontFamily: "var(--ff-mono)", fontSize: 9, color: "var(--biome-accent)",
+                  letterSpacing: "0.15em", textTransform: "uppercase",
+                }}>{b}</div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <div style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--parch-300)", lineHeight: 1.7 }}>
+              <div>→ <b>Fuentes:</b> Cinzel · IBM Plex · VT323</div>
+              <div>→ <b>Paleta:</b> Tinta & oro imperial</div>
+              <div>→ <b>Sprites:</b> 16 items + 6 habilidades</div>
+              <div>→ <b>Clases:</b> 4</div>
+              <div>→ <b>Rarezas:</b> 6 tiers con glow</div>
+              <div>→ <b>Gremios:</b> 6 emblemas originales</div>
+            </div>
+          </div>
+        </div>
+      </Panel>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 14, marginTop: 18 }}>
+        {cards.map(c => (
+          <div key={c.id} onClick={() => setTab(c.id)}
+            className="ornate-frame" style={{ padding: 16, cursor: "pointer" }}>
+            <div className="display" style={{ fontSize: 16, color: "var(--gold-300)", letterSpacing: "0.08em" }}>{c.t}</div>
+            <div style={{ fontFamily: "var(--ff-mono)", fontSize: 11, color: "var(--parch-300)", marginTop: 4 }}>{c.d}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ marginTop: 22, padding: 14, fontFamily: "var(--ff-mono)", fontSize: 10, color: "var(--ink-300)", textAlign: "center", letterSpacing: "0.15em" }}>
+        · DISEÑO ORIGINAL · NO RECREA IP DE TERCEROS ·
+      </div>
+    </div>
+  );
+}
+
+function TooltipDemo() {
+  const items = [
+    {
+      name: "Filo del Viento del Norte", type: "Espada de dos manos · Nv 50", rar: "legendary",
+      stats: [["Daño físico", "+820-960"],["Fuerza", "+42"],["Crítico", "+12%"],["Velocidad atq.", "+8%"]],
+      socket: ["epic", "rare", null],
+      flavor: "Forjada con acero lunar en los Nueve Picos. Corta el viento antes que la carne.",
+    },
+    {
+      name: "Poción de Vida Menor", type: "Consumible", rar: "common",
+      stats: [["Recupera", "500 PV"],["Tiempo", "Instantáneo"],["Enfriamiento", "3 s"]],
+      flavor: "Sabor dulce. Olor a hierbas del valle.",
+    },
+    {
+      name: "Corazón de Dragón", type: "Gema única · engarce", rar: "mythic",
+      stats: [["Daño elemental", "+18%"],["Regeneración", "+30 PV/s"],["Aspecto", "Único"]],
+      socket: ["mythic"],
+      flavor: "Late con el pulso del dragón dormido bajo el mar.",
+    },
+  ];
+  return (
+    <div style={{ padding: 32, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, placeItems: "start center" }}>
+      {items.map(it => <ItemTooltip key={it.name} item={it}/>)}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
